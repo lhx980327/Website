@@ -27,17 +27,48 @@ const HaoxinPortfolio = () => {
 
   const projects = [
     {
+      title: "Power Automated Flow and Power Apps",
+      description: "Designed the modern automated user lifecycle flow for onboarding, modification, and offboarding. Managers only enter user data once; the system handles approval routing, backend matching, data validation, and database updates automatically.",
+      date: "2026-02-01 – 2026-5-03",
+      technologies: ["Power Automate", "Power Apps", "Azure AD", "SharePoint", "Workflow Automation", "Approval Routing"],
+      impact: "Modernized user lifecycle automation with zero manual database edits",
+      highlights: [
+        "Automated approval routing and backend data matching from start to finish.",
+        "Eliminated manual DB updates by generating complete user records automatically.",
+        "Reduced onboarding/offboarding effort and improved process consistency."
+      ],
+      color: "from-blue-500 to-purple-600"
+    },
+    {
+      title: "HAVE Project",
+      description: "Delivered the HAVE project as a centralized automation platform for approval workflows and backend handoffs, reducing manual coordination and improving data consistency.",
+      date: "2026-06-01 – present",
+      technologies: ["Azure", "Power Platform", "API Integration", "Workflow Automation", "Data Validation"],
+      impact: "Improved operational efficiency with a centralized automation platform",
+      highlights: [
+        "Built a centralized hub for approval orchestration and process handoff.",
+        "Enforced business rules through integrated APIs and consistent validation.",
+        "Reduced manual coordination and improved data consistency across systems."
+      ],
+      color: "from-cyan-500 to-blue-600"
+    },
+    {
       title: "Swift UI Business Portal (iOS)",
-      description: "Designed and built a secure iOS business portal for Southern California Edison (SCE) using SwiftUI. Integrated Azure AD authentication and real-time Dynatrace monitoring to reduce app crashes by 35% and eliminate unauthorized access.",
-      date: "2024-10-01 – 2025-07-31",
+      description: "Led the full implementation of an iOS business portal for SCE with Azure AD single sign-on, targeted content workflows, and real-time performance monitoring for secure field operations.",
+      date: "2025-6-01 – 2025-11-31",
       technologies: ["SwiftUI", "iOS", "Azure AD", "Dynatrace", "SharePoint", "Push Notifications"],
       impact: "35% crash reduction, 200% faster document retrieval",
+      highlights: [
+        "Delivered a polished mobile user experience for field employees.",
+        "Enabled secure SharePoint content access with enterprise authentication.",
+        "Monitored app health in real time and significantly reduced crash rates."
+      ],
       color: "from-blue-500 to-purple-600"
     },
     {
       title: "Company Application Installation Platform",
       description: "Architected and launched a cloud-based SaaS platform on Azure for Southern California Edison (SCE), enabling secure company software distribution with 99.9% uptime.",
-      date: "2024-01-01 – 2024-09-30",
+      date: "2024-12-01 – 2025-5-30",
       technologies: ["Azure", "SaaS", "Web GUI", "Automation", "Analytics", "Cybersecurity"],
       impact: "99.9% uptime, 60% faster deployment",
       color: "from-emerald-500 to-teal-600"
@@ -79,8 +110,13 @@ const HaoxinPortfolio = () => {
   const news = [
     {
       date: "2025-05-15",
-      content: "Officially Graduate from Northeastern University, obtain Master of Electrical and Computer Engineering with Concentration in Computer Vision, Machine Learning, and Algorithms",
+      content: "Graduated from Northeastern University with a Master of Science in Electrical and Computer Engineering, specializing in Computer Vision, Machine Learning, and Autonomous Systems.",
       emoji: "🎓"
+    },
+    {
+      date: "2026-04-01",
+      content: "Promoted to Senior Lead Developer after delivering key automation and outage management solutions for enterprise operations.",
+      emoji: "🚀"
     }
   ];
 
@@ -88,10 +124,11 @@ const HaoxinPortfolio = () => {
     {
       company: "Southern California Edison (SCE)",
       position: "Mobile Application Developer",
-      date: "Mar 2023 – June 2025",
+      date: "Mar 2023 – present",
       jobResponsibility: [
         "Led the development and enhancement of enterprise mobile applications using Next.js and Node.js, supporting over 2,000 users.",
         "Delivered 10+ major upgrades to improve UI/UX, database performance, and application speed, resulting in higher user acceptance and feature adoption.",
+        "Implemented outage management system features for rapid incident response, improved customer communications, and better outages root-cause visibility.",
         "Collaborated in Agile, cross-functional teams to deliver projects on schedule and quickly respond to changing business requirements."
       ],
       color: "from-blue-600 to-purple-600"
@@ -257,7 +294,16 @@ const HaoxinPortfolio = () => {
                         </div>
                       </div>
                       <p className="text-gray-600 mb-4 text-sm leading-relaxed group-hover:text-white/90 transition-colors duration-300">{project.description}</p>
-                      
+                      {project.highlights?.length > 0 && (
+                        <ul className="mb-4 space-y-2 text-sm text-slate-700 group-hover:text-slate-100">
+                          {project.highlights.map((point, pointIndex) => (
+                            <li key={pointIndex} className="flex items-start gap-2">
+                              <span className="mt-1 h-2 w-2 rounded-full bg-cyan-500" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       <div className="mb-4">
                         <div className="flex flex-wrap gap-2">
                           {project.technologies.map((tech, techIndex) => (
@@ -304,7 +350,7 @@ const HaoxinPortfolio = () => {
                   </div>
                   <div className="group flex items-center space-x-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl hover:from-orange-100 hover:to-red-100 transition-all duration-300 transform hover:scale-105">
                     <MapPin className="w-6 h-6 text-orange-600 group-hover:animate-bounce" />
-                    <span className="text-gray-700 font-medium">Cambridge, MA</span>
+                    <span className="text-gray-700 font-medium">Jersey City, NJ</span>
                   </div>
                 </div>
               </div>
